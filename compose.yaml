@@ -38,6 +38,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -45,6 +46,7 @@ services:
     volumes:
       - ./tracks/rust:/workspace:Z
       - cargo_cache:/cache/cargo
+      - dev_home:/home/dev
 
   go:
     profiles: ["go"]
@@ -57,6 +59,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -64,6 +67,7 @@ services:
     volumes:
       - ./tracks/go:/workspace:Z
       - go_cache:/cache/go
+      - dev_home:/home/dev
 
   php:
     profiles: ["php"]
@@ -76,6 +80,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -83,6 +88,7 @@ services:
     volumes:
       - ./tracks/php:/workspace:Z
       - composer_cache:/cache/composer
+      - dev_home:/home/dev
 
   java:
     profiles: ["java"]
@@ -95,6 +101,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -102,6 +109,7 @@ services:
     volumes:
       - ./tracks/java:/workspace:Z
       - maven_cache:/cache/m2
+      - dev_home:/home/dev
 
   node:
     profiles: ["node"]
@@ -114,6 +122,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -122,6 +131,7 @@ services:
     volumes:
       - ./tracks/ts:/workspace:Z
       - pnpm_cache:/cache/pnpm
+      - dev_home:/home/dev
 
   bun:
     profiles: ["bun"]
@@ -134,6 +144,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -142,6 +153,7 @@ services:
     volumes:
       - ./tracks/ts:/workspace:Z
       - bun_cache:/cache/bun
+      - dev_home:/home/dev
 
   python:
     profiles: ["python"]
@@ -154,6 +166,7 @@ services:
     tty: true
     stdin_open: true
     environment:
+      HOME: /home/dev
       DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
       REDIS_URL: redis://redis:6379/0
     ports:
@@ -161,9 +174,11 @@ services:
     volumes:
       - ./tracks/python:/workspace:Z
       - uv_cache:/cache/uv
+      - dev_home:/home/dev
 
 volumes:
   pg_data:
+  dev_home:
   cargo_cache:
   go_cache:
   maven_cache:

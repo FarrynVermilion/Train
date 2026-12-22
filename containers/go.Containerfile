@@ -25,10 +25,11 @@ RUN GOBIN=/usr/local/bin go install github.com/air-verse/air@latest \
     && GOBIN=/usr/local/bin go install github.com/mauricioabreu/golings/golings@latest \
     && rm -rf /go/pkg /root/.cache
 
-RUN mkdir -p /cache/go/gopath/pkg/mod /cache/go/gopath/bin /cache/go/build /cache/go/xdg-cache /cache/go/xdg-config \
-    && chmod -R 0777 /cache/go
+RUN mkdir -p /home/dev /cache/go/gopath/pkg/mod /cache/go/gopath/bin /cache/go/build /cache/go/xdg-cache /cache/go/xdg-config \
+    && chmod -R 0777 /home/dev /cache/go
 
-ENV GOPATH=/cache/go/gopath \
+ENV HOME=/home/dev \
+    GOPATH=/cache/go/gopath \
     GOMODCACHE=/cache/go/gopath/pkg/mod \
     GOCACHE=/cache/go/build \
     XDG_CACHE_HOME=/cache/go/xdg-cache \

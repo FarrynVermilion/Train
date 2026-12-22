@@ -20,10 +20,11 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/bun/cache /cache/bun/install/bin /cache/bun/xdg-cache /cache/bun/xdg-config \
-    && chmod -R 0777 /cache/bun
+RUN mkdir -p /home/dev /cache/bun/cache /cache/bun/install/bin /cache/bun/xdg-cache /cache/bun/xdg-config \
+    && chmod -R 0777 /home/dev /cache/bun
 
-ENV BUN_INSTALL_CACHE_DIR=/cache/bun/cache \
+ENV HOME=/home/dev \
+    BUN_INSTALL_CACHE_DIR=/cache/bun/cache \
     BUN_INSTALL=/cache/bun/install \
     XDG_CACHE_HOME=/cache/bun/xdg-cache \
     XDG_CONFIG_HOME=/cache/bun/xdg-config \

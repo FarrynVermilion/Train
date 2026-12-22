@@ -27,10 +27,11 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/composer/home /cache/composer/cache /cache/composer/xdg-cache /cache/composer/xdg-config \
-    && chmod -R 0777 /cache/composer
+RUN mkdir -p /home/dev /cache/composer/home /cache/composer/cache /cache/composer/xdg-cache /cache/composer/xdg-config \
+    && chmod -R 0777 /home/dev /cache/composer
 
-ENV COMPOSER_HOME=/cache/composer/home \
+ENV HOME=/home/dev \
+    COMPOSER_HOME=/cache/composer/home \
     COMPOSER_CACHE_DIR=/cache/composer/cache \
     XDG_CACHE_HOME=/cache/composer/xdg-cache \
     XDG_CONFIG_HOME=/cache/composer/xdg-config \

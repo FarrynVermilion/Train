@@ -25,10 +25,11 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/uv/cache /cache/uv/pip /cache/uv/xdg-cache /cache/uv/xdg-config \
-    && chmod -R 0777 /cache/uv
+RUN mkdir -p /home/dev /cache/uv/cache /cache/uv/pip /cache/uv/xdg-cache /cache/uv/xdg-config \
+    && chmod -R 0777 /home/dev /cache/uv
 
-ENV UV_CACHE_DIR=/cache/uv/cache \
+ENV HOME=/home/dev \
+    UV_CACHE_DIR=/cache/uv/cache \
     PIP_CACHE_DIR=/cache/uv/pip \
     XDG_CACHE_HOME=/cache/uv/xdg-cache \
     XDG_CONFIG_HOME=/cache/uv/xdg-config

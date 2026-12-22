@@ -27,10 +27,11 @@ RUN cargo install --locked --root /usr/local rustlings cargo-watch \
 
 RUN rustup component add clippy rustfmt rust-src
 
-RUN mkdir -p /cache/cargo/home/bin /cache/cargo/xdg-cache /cache/cargo/xdg-config \
-    && chmod -R 0777 /cache/cargo
+RUN mkdir -p /home/dev /cache/cargo/home/bin /cache/cargo/xdg-cache /cache/cargo/xdg-config \
+    && chmod -R 0777 /home/dev /cache/cargo
 
-ENV CARGO_HOME=/cache/cargo/home \
+ENV HOME=/home/dev \
+    CARGO_HOME=/cache/cargo/home \
     XDG_CACHE_HOME=/cache/cargo/xdg-cache \
     XDG_CONFIG_HOME=/cache/cargo/xdg-config \
     PATH="/cache/cargo/home/bin:/usr/local/cargo/bin:${PATH}"

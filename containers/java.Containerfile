@@ -21,10 +21,11 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/m2/home/repository /cache/m2/xdg-cache /cache/m2/xdg-config \
-    && chmod -R 0777 /cache/m2
+RUN mkdir -p /home/dev /cache/m2/home/repository /cache/m2/xdg-cache /cache/m2/xdg-config \
+    && chmod -R 0777 /home/dev /cache/m2
 
-ENV MAVEN_USER_HOME=/cache/m2/home \
+ENV HOME=/home/dev \
+    MAVEN_USER_HOME=/cache/m2/home \
     MAVEN_OPTS="-Dmaven.repo.local=/cache/m2/home/repository" \
     XDG_CACHE_HOME=/cache/m2/xdg-cache \
     XDG_CONFIG_HOME=/cache/m2/xdg-config

@@ -27,10 +27,11 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/pnpm/home /cache/pnpm/store /cache/pnpm/npm /cache/pnpm/xdg-cache /cache/pnpm/xdg-config /cache/pnpm/xdg-data /cache/pnpm/xdg-state \
-    && chmod -R 0777 /cache/pnpm
+RUN mkdir -p /home/dev /cache/pnpm/home /cache/pnpm/store /cache/pnpm/npm /cache/pnpm/xdg-cache /cache/pnpm/xdg-config /cache/pnpm/xdg-data /cache/pnpm/xdg-state \
+    && chmod -R 0777 /home/dev /cache/pnpm
 
-ENV PNPM_HOME=/cache/pnpm/home \
+ENV HOME=/home/dev \
+    PNPM_HOME=/cache/pnpm/home \
     PNPM_STORE_DIR=/cache/pnpm/store \
     npm_config_cache=/cache/pnpm/npm \
     XDG_CACHE_HOME=/cache/pnpm/xdg-cache \
