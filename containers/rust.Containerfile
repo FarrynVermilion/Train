@@ -1,4 +1,4 @@
-FROM docker.io/library/rust:1-slim
+FROM docker.io/library/rust:1
 
 ARG EXERCISM_VERSION=3.5.9
 
@@ -25,12 +25,14 @@ RUN cargo install --locked --root /usr/local rustlings cargo-watch \
     && cargo install --locked --root /usr/local sqlx-cli --no-default-features --features native-tls,postgres \
     && rm -rf /usr/local/cargo/registry /usr/local/cargo/git
 
-RUN mkdir -p /cache/cargo/bin /cache/cargo/config /cache/cargo/xdg \
+RUN rustup component add clippy rustfmt rust-src
+
+RUN mkdir -p /cache/cargo/home/bin /cache/cargo/xdg-cache /cache/cargo/xdg-config \
     && chmod -R 0777 /cache/cargo
 
-ENV CARGO_HOME=/cache/cargo \
-    XDG_CACHE_HOME=/cache/cargo/xdg \
-    XDG_CONFIG_HOME=/cache/cargo/config \
-    PATH="/cache/cargo/bin:/usr/local/cargo/bin:${PATH}"
+ENV CARGO_HOME=/cache/cargo/home \
+    XDG_CACHE_HOME=/cache/cargo/xdg-cache \
+    XDG_CONFIG_HOME=/cache/cargo/xdg-config \
+    PATH="/cache/cargo/home/bin:/usr/local/cargo/bin:${PATH}"
 
 WORKDIR /workspace

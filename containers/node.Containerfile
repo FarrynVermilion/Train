@@ -1,4 +1,4 @@
-FROM docker.io/library/node:22-slim
+FROM docker.io/library/node:22
 
 ARG EXERCISM_VERSION=3.5.9
 
@@ -27,14 +27,16 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/pnpm/store /cache/pnpm/xdg /cache/pnpm/npm /cache/pnpm/config \
+RUN mkdir -p /cache/pnpm/home /cache/pnpm/store /cache/pnpm/npm /cache/pnpm/xdg-cache /cache/pnpm/xdg-config /cache/pnpm/xdg-data /cache/pnpm/xdg-state \
     && chmod -R 0777 /cache/pnpm
 
-ENV PNPM_HOME=/cache/pnpm \
+ENV PNPM_HOME=/cache/pnpm/home \
     PNPM_STORE_DIR=/cache/pnpm/store \
-    XDG_CACHE_HOME=/cache/pnpm/xdg \
-    XDG_CONFIG_HOME=/cache/pnpm/config \
     npm_config_cache=/cache/pnpm/npm \
-    PATH="/cache/pnpm:${PATH}"
+    XDG_CACHE_HOME=/cache/pnpm/xdg-cache \
+    XDG_CONFIG_HOME=/cache/pnpm/xdg-config \
+    XDG_DATA_HOME=/cache/pnpm/xdg-data \
+    XDG_STATE_HOME=/cache/pnpm/xdg-state \
+    PATH="/cache/pnpm/home:${PATH}"
 
 WORKDIR /workspace

@@ -3,10 +3,11 @@ COMPOSE_FILE := compose.yaml
 VALID_STACKS := rust go php java node bun python
 
 .DEFAULT_GOAL := help
-.PHONY: help check-stack build up up-db shell down down-db ps
+.PHONY: help check-stack init build up up-db shell down down-db ps
 
 help:
 	@echo "Training workspace Podman commands:"
+	@echo "  make init [STACK=<stack>]   Interactively build image, set up Tier 1, and start stack"
 	@echo "  make build STACK=<stack>    Build container image for a stack"
 	@echo "  make up STACK=<stack>       Start a stack container"
 	@echo "  make up-db STACK=<stack>    Start postgres + redis + stack container"
@@ -26,6 +27,15 @@ check-stack:
 		*" $(STACK) "*) ;; \
 		*) echo "Error: invalid STACK='$(STACK)'. Valid values: $(VALID_STACKS)" >&2; exit 1 ;; \
 	esac
+
+init:
+	@if [ -n "$(STACK)" ]; then \
+		case " $(VALID_STACKS) " in \
+			*" $(STACK) "*) ;; \
+			*) echo "Error: invalid STACK='$(STACK)'. Valid values: $(VALID_STACKS)" >&2; exit 1 ;; \
+		esac; \
+	fi
+	COMPOSE="$(COMPOSE)" ./scripts/init-stack.sh $(STACK)
 
 build: check-stack
 	$(COMPOSE) -f $(COMPOSE_FILE) --profile $(STACK) build

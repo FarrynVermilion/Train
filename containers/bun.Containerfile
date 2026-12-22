@@ -1,4 +1,4 @@
-FROM docker.io/oven/bun:1-slim
+FROM docker.io/oven/bun:1
 
 ARG EXERCISM_VERSION=3.5.9
 
@@ -20,13 +20,13 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/bun/install/bin /cache/bun/xdg /cache/bun/config \
+RUN mkdir -p /cache/bun/cache /cache/bun/install/bin /cache/bun/xdg-cache /cache/bun/xdg-config \
     && chmod -R 0777 /cache/bun
 
-ENV BUN_INSTALL_CACHE_DIR=/cache/bun \
+ENV BUN_INSTALL_CACHE_DIR=/cache/bun/cache \
     BUN_INSTALL=/cache/bun/install \
-    XDG_CACHE_HOME=/cache/bun/xdg \
-    XDG_CONFIG_HOME=/cache/bun/config \
+    XDG_CACHE_HOME=/cache/bun/xdg-cache \
+    XDG_CONFIG_HOME=/cache/bun/xdg-config \
     PATH="/cache/bun/install/bin:${PATH}"
 
 WORKDIR /workspace

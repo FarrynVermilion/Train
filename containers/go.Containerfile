@@ -1,13 +1,14 @@
-FROM docker.io/library/golang:1-alpine
+FROM docker.io/library/golang:1
 
 ARG EXERCISM_VERSION=3.5.9
 
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     curl \
     ca-certificates \
     bash \
-    build-base
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
     arch="$(uname -m)"; \
@@ -24,14 +25,14 @@ RUN GOBIN=/usr/local/bin go install github.com/air-verse/air@latest \
     && GOBIN=/usr/local/bin go install github.com/mauricioabreu/golings/golings@latest \
     && rm -rf /go/pkg /root/.cache
 
-RUN mkdir -p /cache/go/pkg/mod /cache/go/build /cache/go/bin /cache/go/config /cache/go/xdg \
+RUN mkdir -p /cache/go/gopath/pkg/mod /cache/go/gopath/bin /cache/go/build /cache/go/xdg-cache /cache/go/xdg-config \
     && chmod -R 0777 /cache/go
 
-ENV GOPATH=/cache/go \
-    GOMODCACHE=/cache/go/pkg/mod \
+ENV GOPATH=/cache/go/gopath \
+    GOMODCACHE=/cache/go/gopath/pkg/mod \
     GOCACHE=/cache/go/build \
-    XDG_CACHE_HOME=/cache/go/xdg \
-    XDG_CONFIG_HOME=/cache/go/config \
-    PATH="/cache/go/bin:/usr/local/go/bin:${PATH}"
+    XDG_CACHE_HOME=/cache/go/xdg-cache \
+    XDG_CONFIG_HOME=/cache/go/xdg-config \
+    PATH="/cache/go/gopath/bin:/usr/local/go/bin:${PATH}"
 
 WORKDIR /workspace

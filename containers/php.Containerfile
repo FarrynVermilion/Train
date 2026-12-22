@@ -27,13 +27,13 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/composer/cache /cache/composer/config /cache/composer/xdg \
+RUN mkdir -p /cache/composer/home /cache/composer/cache /cache/composer/xdg-cache /cache/composer/xdg-config \
     && chmod -R 0777 /cache/composer
 
-ENV COMPOSER_HOME=/cache/composer \
+ENV COMPOSER_HOME=/cache/composer/home \
     COMPOSER_CACHE_DIR=/cache/composer/cache \
-    XDG_CACHE_HOME=/cache/composer/xdg \
-    XDG_CONFIG_HOME=/cache/composer/config \
-    PATH="/cache/composer/vendor/bin:${PATH}"
+    XDG_CACHE_HOME=/cache/composer/xdg-cache \
+    XDG_CONFIG_HOME=/cache/composer/xdg-config \
+    PATH="/cache/composer/home/vendor/bin:${PATH}"
 
 WORKDIR /workspace

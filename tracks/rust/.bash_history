@@ -1,0 +1,3 @@
+cd rustlings
+rustlings
+exit

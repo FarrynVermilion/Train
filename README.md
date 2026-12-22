@@ -73,10 +73,20 @@ Language containers automatically receive:
 
 ## Daily Workflow (`Makefile`)
 
-Build only the stack you plan to use today (no need to build all 7 at once):
+For first-time interactive setup (build image, initialize/clone Tier 1 exercises including `rustlings init`, Go/PHP repo choice, or optional React/Vue clones, and optionally start the container):
 
 ```bash
-# 1. Build a stack image (first time only)
+# Interactive stack picker
+make init
+
+# Or go straight to one stack's prompts
+make init STACK=rust
+```
+
+`make build STACK=<stack>` stays strictly image-only (useful when rebuilding toolchains later). Build only the stack you plan to use today:
+
+```bash
+# 1. Build a stack image (image-only)
 make build STACK=rust
 
 # 2. Start the stack (T1/T2 — no DB needed)

@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.13-slim
+FROM docker.io/library/python:3.13
 
 ARG EXERCISM_VERSION=3.5.9
 
@@ -25,12 +25,12 @@ RUN set -eux; \
         | tar -xz -C /usr/local/bin exercism; \
     chmod +x /usr/local/bin/exercism
 
-RUN mkdir -p /cache/uv/xdg /cache/uv/pip /cache/uv/config \
+RUN mkdir -p /cache/uv/cache /cache/uv/pip /cache/uv/xdg-cache /cache/uv/xdg-config \
     && chmod -R 0777 /cache/uv
 
-ENV UV_CACHE_DIR=/cache/uv \
+ENV UV_CACHE_DIR=/cache/uv/cache \
     PIP_CACHE_DIR=/cache/uv/pip \
-    XDG_CACHE_HOME=/cache/uv/xdg \
-    XDG_CONFIG_HOME=/cache/uv/config
+    XDG_CACHE_HOME=/cache/uv/xdg-cache \
+    XDG_CONFIG_HOME=/cache/uv/xdg-config
 
 WORKDIR /workspace
