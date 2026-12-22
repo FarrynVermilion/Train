@@ -1,0 +1,173 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: train
+      POSTGRES_PASSWORD: train_password
+      POSTGRES_DB: train_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U train -d train_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    profiles: ["db"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rust:
+    profiles: ["rust"]
+    build:
+      context: .
+      dockerfile: containers/rust.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./tracks/rust:/workspace:Z
+      - cargo_cache:/cache/cargo
+
+  go:
+    profiles: ["go"]
+    build:
+      context: .
+      dockerfile: containers/go.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./tracks/go:/workspace:Z
+      - go_cache:/cache/go
+
+  php:
+    profiles: ["php"]
+    build:
+      context: .
+      dockerfile: containers/php.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./tracks/php:/workspace:Z
+      - composer_cache:/cache/composer
+
+  java:
+    profiles: ["java"]
+    build:
+      context: .
+      dockerfile: containers/java.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./tracks/java:/workspace:Z
+      - maven_cache:/cache/m2
+
+  node:
+    profiles: ["node"]
+    build:
+      context: .
+      dockerfile: containers/node.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:5173:5173"
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./tracks/ts:/workspace:Z
+      - pnpm_cache:/cache/pnpm
+
+  bun:
+    profiles: ["bun"]
+    build:
+      context: .
+      dockerfile: containers/bun.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:5174:5173"
+      - "127.0.0.1:3002:3002"
+    volumes:
+      - ./tracks/ts:/workspace:Z
+      - bun_cache:/cache/bun
+
+  python:
+    profiles: ["python"]
+    build:
+      context: .
+      dockerfile: containers/python.Containerfile
+    userns_mode: keep-id
+    working_dir: /workspace
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgresql://train:train_password@postgres:5432/train_dev
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./tracks/python:/workspace:Z
+      - uv_cache:/cache/uv
+
+volumes:
+  pg_data:
+  cargo_cache:
+  go_cache:
+  maven_cache:
+  composer_cache:
+  pnpm_cache:
+  bun_cache:
+  uv_cache:
